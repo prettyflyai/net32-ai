@@ -1,19 +1,19 @@
-Net32 Agentic Commerce Benchmark - static website (PraxisIQ)
+Net32 Agentic Commerce Benchmark - static website (PraxisIQ), password protected
 
 Contents
-  index.html        the whole site (styles and scripts inline)
-  future-state.jpg  future-state diagram used in the "Future state" section
+  index.html   the whole site in one file. The report, including the future-state diagram,
+               is encrypted (AES-256-GCM, key derived from the password with PBKDF2-SHA256,
+               600,000 iterations). Nothing in the report is readable without the password.
 
 Hosting
-  Static files only: no build step, server code or database.
-  Upload both files to the same folder on any static host
-  (Netlify, Vercel, Cloudflare Pages, GitHub Pages, AWS S3 + CloudFront, Azure Static Web Apps).
-  Keep index.html as the entry page and future-state.jpg beside it.
+  Upload index.html to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages,
+  AWS S3 + CloudFront, Azure Static Web Apps). No build step, server code or database.
+  The page must be served over HTTPS: browsers only allow the decryption code on secure pages.
+
+Password
+  Shared separately by PraxisIQ. To change it, ask PraxisIQ to re-encrypt the page.
+  Once someone has the password and the file they can read the report, so send the
+  password through a different channel than the link.
 
 External dependency
-  Figtree font loads from Google Fonts (fonts.googleapis.com). The page falls back to the
-  system font if that is blocked.
-
-Privacy
-  Confidential client report. Host it behind access control (password or SSO)
-  or at an unlisted URL, and add a noindex rule if it should not appear in search engines.
+  Figtree font from Google Fonts; falls back to the system font if blocked.
